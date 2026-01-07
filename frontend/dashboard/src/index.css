@@ -1,0 +1,25 @@
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid #e5e7eb;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.markdown-body th {
+  background-color: #f3f4f6;
+  font-weight: 600;
+}
+
+.markdown-body ul {
+  padding-left: 20px;
+}
+
+.markdown-body h2 {
+  margin-top: 24px;
+}
