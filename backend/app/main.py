@@ -14,11 +14,15 @@ import os
 
 app = FastAPI(title=APP_NAME)
 
+from starlette.middleware.sessions import SessionMiddleware
+
 app.add_middleware(
     SessionMiddleware,
-    secret_key="SUPER_SECRET_SESSION_KEY",  # move to .env later
-    https_only=False  # True in production
+    secret_key=os.getenv("SESSION_SECRET"),
+    same_site="none",
+    https_only=True
 )
+
 FRONTEND_URL = os.getenv("FRONTEND_URL")
 
 app.add_middleware(
