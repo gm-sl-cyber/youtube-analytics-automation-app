@@ -109,7 +109,7 @@ def callback(request: Request, code: str):
     )
 
 
-    frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173")
+    frontend_url = os.getenv("FRONTEND_URL")
     return RedirectResponse(frontend_url, status_code=302)
 
 
