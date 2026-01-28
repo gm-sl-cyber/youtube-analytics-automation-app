@@ -17,7 +17,7 @@ function App() {
 const [userEmail, setUserEmail] = useState(null);
 
 useEffect(() => {
-  fetch("http://localhost:8000/auth/status", {
+  fetch(`${import.meta.env.VITE_API_BASE}/auth/status`, {
     credentials: "include",
   })
     .then(res => res.json())
@@ -28,7 +28,7 @@ useEffect(() => {
 }, []);
 
   useEffect(() => {
-    fetch("http://localhost:8000/analytics/list", {credentials: "include"})
+    fetch(`${import.meta.env.VITE_API_BASE}/analytics/list`, {credentials: "include"})
       .then(res => res.json())
       .then(data => {
         console.log("API Response:", data);
@@ -37,7 +37,7 @@ useEffect(() => {
   }, []);
 
   useEffect(() => {
-    fetch("http://localhost:8000/reports/latest", {credentials: "include"})
+    fetch(`${import.meta.env.VITE_API_BASE}/reports/latest`, {credentials: "include"})
       .then(res => res.json())
       .then(data => setReport(data));
   }, []);

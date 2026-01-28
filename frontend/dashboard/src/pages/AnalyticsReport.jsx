@@ -16,7 +16,7 @@ function AnalyticsReport({ report, isConnected }) {
   const generateReport = async () => {
     // 🔥 STEP 1: Get analytics list (REAL DATA)
     const res = await fetch(
-      "http://localhost:8000/analytics/list",
+      `${import.meta.env.VITE_API_BASE}/analytics/list`,
       { credentials: "include" }
     );
     const data = await res.json();
@@ -36,7 +36,7 @@ function AnalyticsReport({ report, isConnected }) {
 
     // 🔥 STEP 3: Generate report (NO HARDCODE)
     await fetch(
-      "http://localhost:8000/reports/generate?" +
+      `${import.meta.env.VITE_API_BASE}/reports/generate?` +
         new URLSearchParams({
           currentMonth,
           previousMonth,

@@ -30,7 +30,7 @@ function Header({ isConnected, userEmail }) {
           <button
             className="connect-btn"
             onClick={() => {
-              fetch("http://localhost:8000/auth/logout", {
+              fetch(`${import.meta.env.VITE_API_BASE}/auth/logout`, {
                 method: "POST",
                 credentials: "include",
               }).then(() => window.location.reload());

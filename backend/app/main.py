@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 from starlette.middleware.sessions import SessionMiddleware
 from apscheduler.schedulers.background import BackgroundScheduler
 from app.services.scheduler import start_scheduler
-
+import os
 
 app = FastAPI(title=APP_NAME)
 
@@ -19,10 +19,11 @@ app.add_middleware(
     secret_key="SUPER_SECRET_SESSION_KEY",  # move to .env later
     https_only=False  # True in production
 )
+FRONTEND_URL = os.getenv("FRONTEND_URL")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[FRONTEND_URL] if FRONTEND_URL else ["http://localhost:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

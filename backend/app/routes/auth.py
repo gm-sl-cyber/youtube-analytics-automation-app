@@ -10,7 +10,6 @@ from app.services.ingest_analytics import ingest_last_365_days
 from app.services.db import db
 from app.services.ingest_analytics import ingest_last_365_days
 
-
 router = APIRouter(prefix="/auth", tags=["Auth"])
 
 @router.get("/login")
@@ -110,7 +109,9 @@ def callback(request: Request, code: str):
     )
 
 
-    return RedirectResponse("http://localhost:5173", status_code=302)
+    frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173")
+    return RedirectResponse(frontend_url, status_code=302)
+
 
 @router.get("/status")
 def auth_status(request: Request):

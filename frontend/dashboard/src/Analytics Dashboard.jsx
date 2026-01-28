@@ -20,7 +20,7 @@ function AnalyticsDashboard() {
   // Fetch analytics data
   // ===============================
   useEffect(() => {
-    fetch("http://localhost:8000/analytics/list", {credentials: "include"})
+    fetch(`${import.meta.env.VITE_API_BASE}/analytics/list`, {credentials: "include"})
       .then((res) => res.json())
       .then((data) => {
         console.log("API Response:", data);
@@ -33,7 +33,7 @@ function AnalyticsDashboard() {
   // Fetch latest AI report
   // ===============================
   useEffect(() => {
-    fetch("http://localhost:8000/reports/latest", {credentials: "include"})
+    fetch(`${import.meta.env.VITE_API_BASE}/reports/latest`, {credentials: "include"})
       .then(res => res.json())
       .then(data => {
         console.log("Report API response:", data);

@@ -6,7 +6,7 @@ function ScheduleReportButton({ userEmail }) {
 
   // 🔁 Load real status from backend
   useEffect(() => {
-    fetch("http://localhost:8000/reports/schedule-status", {
+    fetch(`${import.meta.env.VITE_API_BASE}/reports/schedule-status`, {
       credentials: "include",
     })
       .then(res => res.json())
@@ -18,7 +18,7 @@ function ScheduleReportButton({ userEmail }) {
   const handleSchedule = async () => {
     setLoading(true);
 
-    const res = await fetch("http://localhost:8000/reports/schedule", {
+    const res = await fetch(`${import.meta.env.VITE_API_BASE}/reports/schedule`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -38,7 +38,7 @@ function ScheduleReportButton({ userEmail }) {
   const handleUnschedule = async () => {
     setLoading(true);
 
-    const res = await fetch("http://localhost:8000/reports/unschedule", {
+    const res = await fetch(`${import.meta.env.VITE_API_BASE}/reports/unschedule`, {
       method: "POST",
       credentials: "include",
     });
