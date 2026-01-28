@@ -109,7 +109,10 @@ def callback(request: Request, code: str):
     )
 
 
-    frontend_url = os.getenv("FRONTEND_URL")
+    frontend_url = os.getenv(
+    "FRONTEND_URL",
+    "https://youtube-analytics-automation.vercel.app"
+     )
     return RedirectResponse(frontend_url, status_code=302)
 
 

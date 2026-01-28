@@ -18,12 +18,15 @@ from starlette.middleware.sessions import SessionMiddleware
 
 app.add_middleware(
     SessionMiddleware,
-    secret_key=os.getenv("SESSION_SECRET"),
+    secret_key=os.getenv("SESSION_SECRET", "change-me"),
     same_site="none",
     https_only=True
 )
 
-FRONTEND_URL = os.getenv("FRONTEND_URL")
+FRONTEND_URL = os.getenv(
+    "FRONTEND_URL",
+    "https://youtube-analytics-automation.vercel.app"
+)
 
 app.add_middleware(
     CORSMiddleware,
